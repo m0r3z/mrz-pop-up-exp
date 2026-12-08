@@ -14,6 +14,18 @@ final class CPT {
 	public function register() {
 		add_action( 'init', array( $this, 'register_post_type' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_menu_icon_style' ) );
+		add_filter( 'pll_get_post_types', array( $this, 'add_to_polylang_settings' ), 10, 2 );
+	}
+
+	/**
+	 * Polylang ne propose que les types publics : les pop-ups apparaissent dans
+	 * ses réglages, à cocher pour les traduire et les afficher par langue.
+	 */
+	public function add_to_polylang_settings( $post_types, $is_settings ) {
+		if ( $is_settings ) {
+			$post_types[ MRZPOP_CPT ] = MRZPOP_CPT;
+		}
+		return $post_types;
 	}
 
 	public function register_post_type() {
