@@ -4,7 +4,7 @@ Tags: popup, modal, overlay, announcement, exit intent
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -70,6 +70,10 @@ The browser tab. A popup seen in a tab can open again in a new one.
 
 The popup must be published, within its dates, and loaded on the page: the same page rules apply to the link.
 
+= Does it work with Polylang? =
+
+Yes. In Languages > Settings > Custom post types, check "MRZ Pop-up". Each popup then gets a language and its translations, and only shows on pages in its language.
+
 = How do I style the popup? =
 
 With your theme's CSS. The CSS variables `--mrzpop-padding`, `--mrzpop-gap`, `--mrzpop-duration` and `--mrzpop-z-index` are available.
@@ -79,6 +83,11 @@ With your theme's CSS. The CSS variables `--mrzpop-padding`, `--mrzpop-gap`, `--
 All popups and their settings are deleted.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: background color and text color settings.
+* New: popups can be translated with Polylang.
+* Plugin renamed to MRZ Pop-up Exp.
 
 = 1.0.0 =
 * First version.

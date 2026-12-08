@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MRZ Pop-up Exp 1.0.0\n"
+"Project-Id-Version: MRZ Pop-up Exp 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mrz-pop-up-exp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T17:02:10+00:00\n"
+"POT-Creation-Date: 2026-12-08T13:39:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: mrz-pop-up-exp\n"
@@ -145,47 +145,47 @@ msgstr ""
 msgid "On the pages chosen above, even if already seen, and on mobile too."
 msgstr ""
 
-#: includes/class-cpt.php:21
+#: includes/class-cpt.php:33
 msgctxt "post type general name"
 msgid "MRZ Pop-up"
 msgstr ""
 
-#: includes/class-cpt.php:22
+#: includes/class-cpt.php:34
 msgctxt "post type singular name"
 msgid "Popup"
 msgstr ""
 
-#: includes/class-cpt.php:23
+#: includes/class-cpt.php:35
 msgctxt "admin menu"
 msgid "MRZ Pop-up"
 msgstr ""
 
-#: includes/class-cpt.php:24
-#: includes/class-cpt.php:25
+#: includes/class-cpt.php:36
+#: includes/class-cpt.php:37
 msgid "Add new popup"
 msgstr ""
 
-#: includes/class-cpt.php:26
+#: includes/class-cpt.php:38
 msgid "New popup"
 msgstr ""
 
-#: includes/class-cpt.php:27
+#: includes/class-cpt.php:39
 msgid "Edit popup"
 msgstr ""
 
-#: includes/class-cpt.php:28
+#: includes/class-cpt.php:40
 msgid "All popups"
 msgstr ""
 
-#: includes/class-cpt.php:29
+#: includes/class-cpt.php:41
 msgid "Search popups"
 msgstr ""
 
-#: includes/class-cpt.php:30
+#: includes/class-cpt.php:42
 msgid "No popups found."
 msgstr ""
 
-#: includes/class-cpt.php:31
+#: includes/class-cpt.php:43
 msgid "No popups found in Trash."
 msgstr ""
 
