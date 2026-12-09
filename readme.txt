@@ -2,9 +2,9 @@
 Contributors: m0r3z
 Tags: popup, modal, overlay, announcement, exit intent
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -83,6 +83,9 @@ With your theme's CSS. The CSS variables `--mrzpop-padding`, `--mrzpop-gap`, `--
 All popups and their settings are deleted.
 
 == Changelog ==
+
+= 1.1.1 =
+* Tested up to WordPress 7.2. No code change.
 
 = 1.1.0 =
 * New: background color and text color settings.
