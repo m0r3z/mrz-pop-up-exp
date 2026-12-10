@@ -13,7 +13,6 @@ final class CPT {
 
 	public function register() {
 		add_action( 'init', array( $this, 'register_post_type' ) );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_menu_icon_style' ) );
 		add_filter( 'pll_get_post_types', array( $this, 'add_to_polylang_settings' ), 10, 2 );
 	}
 
@@ -50,7 +49,7 @@ final class CPT {
 			'show_in_menu'      => true,
 			'show_in_admin_bar' => false,
 			'show_in_rest'      => false,
-			'menu_icon'         => 'none',
+			'menu_icon'         => $this->get_menu_icon(),
 			'menu_position'     => 90,
 			// Une pop-up touche tout le site : réservée aux éditeurs et administrateurs.
 			'capability_type'   => 'page',
@@ -66,23 +65,15 @@ final class CPT {
 	}
 
 	/**
-	 * Icône du menu en CSS mask-image, pour suivre les couleurs de l'admin.
+	 * Icône SVG du menu en data URI : WordPress la recolore selon le schéma admin.
+	 * Gris par défaut dans le fichier encodé, pour éviter un flash noir au chargement.
 	 */
-	public function enqueue_menu_icon_style() {
-		$handle = 'mrz-pop-up-exp-menu-icon';
-		wp_register_style( $handle, false, array(), MRZPOP_VERSION );
-		wp_enqueue_style( $handle );
-
-		$url      = esc_url( MRZPOP_URL . 'assets/menu-icon.svg?ver=' . MRZPOP_VERSION );
-		$selector = '#adminmenu li.menu-top[id*="' . MRZPOP_CPT . '"]';
-
-		$css  = $selector . ' .wp-menu-image{background:none!important;background-color:rgba(240,246,252,.6)!important;';
-		$css .= '-webkit-mask:url(\'' . $url . '\') no-repeat 9px 7px/20px;mask:url(\'' . $url . '\') no-repeat 9px 7px/20px;}';
-		$css .= $selector . ' .wp-menu-image::before{display:none;}';
-		$css .= $selector . ':hover .wp-menu-image,';
-		$css .= $selector . '.wp-has-current-submenu .wp-menu-image,';
-		$css .= $selector . '.current .wp-menu-image{background-color:#fff!important;}';
-
-		wp_add_inline_style( $handle, $css );
+	private function get_menu_icon() {
+		$svg = file_get_contents( MRZPOP_DIR . 'assets/menu-icon.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichier local du plugin.
+		if ( ! $svg ) {
+			return 'none';
+		}
+		$svg = str_replace( 'fill="black"', 'fill="#a7aaad"', $svg );
+		return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- format attendu par menu_icon.
 	}
 }
